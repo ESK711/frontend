@@ -13,7 +13,7 @@ export default merge(common, {
   mode: 'production',
   output: {
     path: root('../dist/browser'),
-    filename: 'static/scripts/[name].[contenthash:8].chunk.js',
+    filename: 'static/scripts/[name].[contenthash:8]-chunk.js',
     publicPath: '/'
   },
 
@@ -88,16 +88,24 @@ export default merge(common, {
 
   plugins: [
     new MiniCssExtractPlugin({
-      filename: 'static/theme/[name].[contenthash:8].chunk.css',
+      filename: 'static/theme/[name].[contenthash:8]-chunk.css',
     }),
     new CleanWebpackPlugin(),
-    // new CopyPlugin({
-      // patterns: [
+    new CopyPlugin({
+      patterns: [
+        {
+          from: root('src/static/img'),
+          to: 'static/img'
+        },
+        {
+          from: root('src/static/favicon'),
+          to: 'static/favicon'
+        },
         // {
-          // from: root('src/static/img'),
-          // to: 'static/img'
+          // from: root('src/sitemap.xml'),
+          // to: 'sitemap.xml'
         // }
-      // ]
-    // })
+      ]
+    })
   ]
 })

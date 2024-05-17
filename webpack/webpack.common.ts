@@ -81,8 +81,8 @@ export const common: any = {
     }),
     new webpack.DefinePlugin({
       'process.env': JSON.stringify(dotenv.parsed),
-      'process.env.LINK': JSON.stringify(process.env['LINK']),
-      'process.env.LINK_2': JSON.stringify(process.env['LINK_2'])
+      'process.env.LINK': JSON.stringify(process.env.LINK),
+      'process.env.LINK_2': JSON.stringify(process.env.LINK_2)
     })
   ]
 }
