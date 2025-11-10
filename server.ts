@@ -36,13 +36,13 @@ import express from 'express'
 
 import bootstrap from './src/main.server'
 
-export function frontend(): express.Express {
+export async function frontend(): Promise<express.Express> {
   const server = express()
   const distFolder = join(process.cwd(), 'dist/browser')
   const indexHtml = join(distFolder, 'index'.toString())
 
-  global.WebSocket = require('ws')
-  global.XMLHttpRequest = require('xhr2')
+  // global.WebSocket = require('ws')
+  // global.XMLHttpRequest = require('xhr2')
 
   server.engine('html', ngExpressEngine({
     bootstrap
@@ -51,11 +51,11 @@ export function frontend(): express.Express {
   server.set('view engine', 'html')
   server.set('views', distFolder)
 
-  server.get('*.*', express.static(distFolder, {
+  server.get(/(.*.*)/, express.static(distFolder, {
     maxAge: '1y'
   }))
 
-  server.get('*', (req, res) => {
+  server.get(/(.*)/, async (req, res) => {
     res.render(indexHtml, { req, providers: [{ provide: APP_BASE_HREF, useValue: req.baseUrl }] })
   })
 

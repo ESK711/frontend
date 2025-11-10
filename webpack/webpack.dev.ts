@@ -52,6 +52,6 @@ export default merge(common, {
     hot: true,
     compress: true,
     liveReload: true,
-    https: false
+    // https: false
   }
 })
